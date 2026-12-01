@@ -1,10 +1,15 @@
 const hobbyWords = ["趣味", "好きなこと", ];
 const foodWords = ["食べ物", "ごはん"];
 const hometownWords = ["出身", "どこから"];
-const hobbyRule = { words: hobbyWords, reply: "ゲームと散歩です。" };
-console.log(hobbyRule);
-console.log(hobbyRule.reply);
-console.log(hobbyRule.words);
+
+const rules = [
+    { words: ["嫌いな食べ物", "苦手な食べ物"], reply: "ピーマンが苦手です。" },
+    { words: hobbyWords, reply: "ゲームと散歩です。" },
+    { words: foodWords, reply: "カレーです。" },
+    { words: hometownWords, reply: "名古屋です。" },
+    { words: ["誕生日"], reply: "2月です。" },
+    { words: ["好き"], reply: "ねこが好きです。" }
+];
 
 const geemwords =["ゲームは何しますか？"]
 const completegeemwords =["最高何時間連続でプレイしましたか？",]
@@ -32,6 +37,15 @@ function hasWord(question, words) {
     return false;
 }
 
+function findReply(question) {
+    for (const rule of rules) {
+        if (hasWord(question, rule.words)) {
+            return rule.reply;
+        }
+    }
+    return "";
+}
+
 function addMessage(text, who) {
     // 吹き出しの部品を作る
     const bubble = document.createElement("p");
@@ -46,20 +60,14 @@ function addMessage(text, who) {
 function answer() {
     const question = document.getElementById("question").value;
     
-    let message = "";
-    let who ="bot";
-    if (hasWord(question, hobbyRule.words)) {
-        message = hobbyRule.reply;
-    } else if (hasWord(question, foodWords) && question.includes("嫌い")) {
-        message = "ピーマンが苦手です。";
-    } else if (hasWord(question, foodWords)) {
-        message = "カレーです。";
-    } else if (hasWord(question, hometownWords)) {
-        message = "名古屋です。";
-    } else if (question.includes("好き")) {
-        message = "ねこが好きです。";
-    } else
-        
+    addMessage(question, "user");
+    const message = findReply(question);
+    if (message === "") {
+        addMessage("その質問には、まだ答えられません。", "bot unknown");
+    } else {
+        addMessage(message, "bot");
+    }
+
 
     if (hasWord(question,geemwords)) {
         message = "ヴァロラントとマイクラ、最近だと、World of WarshipsとTHE finalSをやってるよ";
@@ -79,13 +87,6 @@ function answer() {
         message = "ご自愛専一せにちさんのチャンネルです";
     }
 
-
-    else {
-        message = "その質問には、まだ答えられません。";
-        who = "bot unknown"
-    }
-    addMessage(question, "user");
-    addMessage(message, who);
 }
 
 
