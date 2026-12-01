@@ -1,6 +1,10 @@
 const hobbyWords = ["趣味", "好きなこと", ];
 const foodWords = ["食べ物", "ごはん"];
 const hometownWords = ["出身", "どこから"];
+const hobbyRule = { words: hobbyWords, reply: "ゲームと散歩です。" };
+console.log(hobbyRule);
+console.log(hobbyRule.reply);
+console.log(hobbyRule.words);
 
 const geemwords =["ゲームは何しますか？"]
 const completegeemwords =["最高何時間連続でプレイしましたか？",]
@@ -44,8 +48,8 @@ function answer() {
     
     let message = "";
     let who ="bot";
-    if (hasWord(question, hobbyWords)) {
-        message = "ゲームと散歩です。";
+    if (hasWord(question, hobbyRule.words)) {
+        message = hobbyRule.reply;
     } else if (hasWord(question, foodWords) && question.includes("嫌い")) {
         message = "ピーマンが苦手です。";
     } else if (hasWord(question, foodWords)) {
