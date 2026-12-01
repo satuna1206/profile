@@ -62,6 +62,15 @@ header {
     border-radius: 12px;
 }
 
+.bubble.user {
+    margin-left: auto;
+    background-color: #dbe8ff;
+}
+ 
+.bubble.bot {
+    background-color: #ffffff;
+}
+
 @media (max-width: 600px) {
     header {
         flex-direction: column;

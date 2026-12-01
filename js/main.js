@@ -28,11 +28,22 @@ function hasWord(question, words) {
     return false;
 }
 
+function addMessage(text, who) {
+    // 吹き出しの部品を作る
+    const bubble = document.createElement("p");
+    // 受け取った文を入れる
+    bubble.textContent = text;
+    // bubble と、受け取った who（user か bot）の class を付ける
+    bubble.className = "bubble " + who;
+    // 会話の箱に足す
+    document.getElementById("log").appendChild(bubble);
+}
+
 function answer() {
     const question = document.getElementById("question").value;
-    const replyBox = document.getElementById("reply");
-    replyBox.classList.remove("unknown");
+    
     let message = "";
+    let who ="bot";
     if (hasWord(question, hobbyWords)) {
         message = "ゲームと散歩です。";
     } else if (hasWord(question, foodWords) && question.includes("嫌い")) {
@@ -67,13 +78,10 @@ function answer() {
 
     else {
         message = "その質問には、まだ答えられません。";
-        replyBox.classList.add("unknown");
+        who = "bot unknown"
     }
-    replyBox.textContent = message;
-    const bubble = document.createElement("p");
-    bubble.textContent = "薩名:"+ message;
-    bubble.classList.add("bubble");
-    document.getElementById("log").appendChild(bubble);
+    addMessage(question, "user");
+    addMessage(message, who);
 }
 
 
