@@ -78,6 +78,8 @@ const weather = {
 };
 console.log(weather.daily.temperature_2m_max[0]);
 
+let count = 0;
+
 function showLength() {
     const question = document.getElementById("question").value;
     document.getElementById("char-count").textContent = question.length + "文字";
@@ -88,6 +90,9 @@ function send(event) {
     answer();
     document.getElementById("question").value = "";
     showLength();
+     count = count + 1;
+    document.getElementById("sent-count").textContent = "送った回数：" + count + "回";
+
 }
 
 document.getElementById("ask-form").addEventListener("submit", send);
