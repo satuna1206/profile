@@ -23,7 +23,8 @@ const favorites = [
 console.log("main.js を読み込みました");
 
 function greet() {
-  addMessage("覚悟を超えた先に希望はあるぜ、おはようさん");
+    const name = document.getElementById("guest-name").value;
+    document.getElementById("reply").textContent = name + "さん、来てくれてありがとう！うれしいな～";
 }
 
 function hasWord(question, words) {
@@ -77,5 +78,6 @@ const weather = {
 };
 console.log(weather.daily.temperature_2m_max[0]);
 
+document.getElementById("greet-button").addEventListener("click", greet);
 document.getElementById("ask-button").addEventListener("click", answer);
 
