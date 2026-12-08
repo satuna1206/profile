@@ -85,6 +85,12 @@ function showLength() {
     document.getElementById("char-count").textContent = question.length + "文字";
 }
 
+function clearLog() {
+    document.getElementById("log").textContent = "";
+    count = 0;
+    document.getElementById("sent-count").textContent = "送った回数：" + count + "回";
+}
+
 function send(event) {
     event.preventDefault();
     answer();
@@ -97,5 +103,5 @@ function send(event) {
 
 document.getElementById("ask-form").addEventListener("submit", send);
 document.getElementById("question").addEventListener("input", showLength);
-
+document.getElementById("clear-button").addEventListener("click", clearLog);
 
