@@ -71,6 +71,24 @@ header {
     background-color: #ffffff;
 }
 
+#recommend {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.card {
+    width: 200px;
+    padding: 12px;
+    background-color: #fff3e8;
+    border-left: 6px solid #c8501e;
+}
+
+.card h3 {
+    margin: 0 0 8px 0;
+    color: #c8501e;
+}
+
 @media (max-width: 600px) {
     header {
         flex-direction: column;
