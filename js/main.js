@@ -23,8 +23,7 @@ const favorites = [
 console.log("main.js を読み込みました");
 
 function greet() {
-    const name = document.getElementById("guest-name").value;
-    document.getElementById("reply").textContent = name + "さん、来てくれてありがとう！うれしいな～";
+  addMessage("覚悟を超えた先に希望はあるぜ、おはようさん");
 }
 
 function hasWord(question, words) {
