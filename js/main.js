@@ -78,6 +78,15 @@ const weather = {
 };
 console.log(weather.daily.temperature_2m_max[0]);
 
+
+
+function send(event) {
+    event.preventDefault();
+    answer();
+    document.getElementById("question").value = "";
+}
+
+document.getElementById("ask-form").addEventListener("submit", send);
 document.getElementById("greet-button").addEventListener("click", greet);
-document.getElementById("ask-button").addEventListener("click", answer);
+
 
